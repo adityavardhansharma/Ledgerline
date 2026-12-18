@@ -16,6 +16,7 @@ import { useQuery } from "convex-helpers/react/cache";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { forecastCsv, toCsv } from "@/lib/csv";
 import { BranchDialog } from "@/components/app/BranchDialog";
@@ -120,7 +121,7 @@ function ForecastScreen() {
       }
     >
       {() => {
-        if (!snapshot || !scenario) return null;
+        if (!snapshot || !scenario) return <PageSkeleton />;
         const drivers = snapshot.drivers as Record<string, number>;
         const value = (key: string) => scenario.overrides[key] ?? drivers[key];
         const parentValue = (key: string) => scenario.inherited[key] ?? drivers[key];

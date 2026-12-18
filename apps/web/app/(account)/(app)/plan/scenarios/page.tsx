@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { euro, forecastCsv, toCsv } from "@/lib/csv";
 import { BranchDialog } from "@/components/app/BranchDialog";
@@ -89,7 +90,7 @@ export default function ScenariosPage() {
       overlay={branching && base ? <BranchDialog fromId={base.id} fromName={base.name} onClose={() => setBranching(false)} onCreated={(id) => router.push(`${ROUTES.forecast}?scenario=${id}`)} /> : null}
     >
       {() => {
-        if (!scenarios || !base) return null;
+        if (!scenarios || !base) return <PageSkeleton />;
         const a = side(base)!;
         const b = side(other);
         return (
