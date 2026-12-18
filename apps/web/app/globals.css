@@ -3,6 +3,12 @@
 @import "@ledgerline/ui/styles/tokens.css";
 @import "@ledgerline/ui/styles/components.css";
 
+@layer ui-sdk {
+  :where([data-slot][hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
