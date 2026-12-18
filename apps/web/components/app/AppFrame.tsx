@@ -3,9 +3,11 @@
 import { OrganizationSwitcher, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import { AppShell, StatusPill } from "@ledgerline/ui";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
+import { useQuery } from "convex-helpers/react/cache";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { api } from "@/convex/_generated/api";
 import { ago } from "@/lib/format";
 import { NAV_ITEMS, ROUTES, type NavId } from "@/lib/nav";
 import { ThemeToggle } from "../ThemeToggle";
@@ -95,11 +97,20 @@ export function useCollapsed() {
 }
 
 function NextLink({ href, ...rest }: { href: string } & Record<string, unknown>) {
-  return <Link href={href} {...rest} />;
+  return <Link href={href} prefetch {...rest} />;
 }
 
 const sameHead = (a: PageHead, b: PageHead) =>
   a.active === b.active && a.title === b.title && a.subtitle === b.subtitle && (a.breadcrumbs ?? []).join("\u0000") === (b.breadcrumbs ?? []).join("\u0000");
+
+// Leaf component keeps core report and scenario queries warm in the cache without re-rendering AppFrame.
+function DataWarmer() {
+  useQuery(api.reports.statements);
+  const scenarios = useQuery(api.scenarios.list);
+  const base = scenarios?.find((s) => s.isBase);
+  useQuery(api.forecast.latest, base ? { scenarioId: base.id } : "skip");
+  return null;
+}
 
 /**
  * The app's sidebar, top bar and workspace, rendered once by the app layout. Pages swap only their own content, so
@@ -192,6 +203,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
   return (
     <FrameContext.Provider value={frame}>
+      {workspace?.org.asOf ? <DataWarmer /> : null}
       <AppShell
         active={head.active}
         title={head.title}
