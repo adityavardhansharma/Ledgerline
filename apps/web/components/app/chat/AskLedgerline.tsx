@@ -5,10 +5,15 @@ import { AnimatePresence, m as motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-// The panel (the chat renderer, its component library and the thread list) is most of the chat's code. It loads
-// when the pill is hovered, focused or pressed, or once the browser is idle, never as part of the page itself.
 const loadPanel = () => import("./ChatPanel");
-const Panel = dynamic(loadPanel, { ssr: false });
+const Panel = dynamic(loadPanel, {
+  ssr: false,
+  loading: () => (
+    <div className="ll-stack" style={{ padding: 24 }} aria-busy="true" aria-label="Loading chat">
+      <div className="ll-chat-loading" />
+    </div>
+  ),
+});
 
 // A long, soft ease-out to open (fast start, gentle landing) and a short ease-in to close.
 const OPEN = { duration: 0.42, ease: [0.16, 1, 0.3, 1] } as const;
@@ -32,9 +37,9 @@ export function AskLedgerline() {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("⌘J");
   }, []);
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 3000));
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 1200));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const handle = idle(() => void loadPanel(), { timeout: 8000 } as never);
+    const handle = idle(() => void loadPanel(), { timeout: 3000 } as never);
     return () => cancel(handle as never);
   }, []);
 
@@ -105,6 +110,7 @@ export function AskLedgerline() {
               }
             }}
             onClick={() => setOpen(true)}
+            onPointerDown={() => void loadPanel()}
             onPointerEnter={() => void loadPanel()}
             onFocus={() => void loadPanel()}
             whileHover={reduce ? undefined : { y: -2, transition: { duration: 0.2 } }}
