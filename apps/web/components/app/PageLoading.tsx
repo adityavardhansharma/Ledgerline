@@ -6,10 +6,16 @@ import { useLayoutEffect } from "react";
 import { NAV_ITEMS } from "@/lib/nav";
 import { useFrame } from "./AppFrame";
 
-/**
- * Shown the moment a link in the app is clicked, while the next page loads: the sidebar marks where you are going,
- * the title changes, and the page area shows its outline, so a click never looks ignored.
- */
+export function PageSkeleton() {
+  return (
+    <div className="ll-stack" aria-busy="true" aria-label="Loading">
+      <Skeleton height={96} />
+      <Skeleton height={320} />
+      <Skeleton height={180} />
+    </div>
+  );
+}
+
 export function PageLoading() {
   const { setHead } = useFrame();
   const path = usePathname() ?? "";
@@ -18,11 +24,5 @@ export function PageLoading() {
     if (item && "id" in item) setHead({ active: item.id, title: item.label });
     else if (path.startsWith("/settings")) setHead({ active: "settings", title: "Settings" });
   }, [path, setHead]);
-  return (
-    <div className="ll-stack" aria-busy="true" aria-label="Loading">
-      <Skeleton height={96} />
-      <Skeleton height={320} />
-      <Skeleton height={180} />
-    </div>
-  );
+  return <PageSkeleton />;
 }

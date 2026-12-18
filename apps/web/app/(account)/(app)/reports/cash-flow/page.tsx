@@ -3,6 +3,7 @@
 import { PeriodPicker } from "@ledgerline/ui";
 import { useQuery } from "convex-helpers/react/cache";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { CashFlowView } from "@/components/app/reports/CashFlowView";
 import { api } from "@/convex/_generated/api";
@@ -36,7 +37,7 @@ export default function CashFlowPage() {
       }
     >
       {() => {
-        if (!snapshot) return null;
+        if (!snapshot) return <PageSkeleton />;
         return <CashFlowView snapshot={snapshot} days={daily ? everyDay(daily, snapshot.series.periods.at(-6)!, snapshot.asOf) : null} />;
       }}
     </AppPage>

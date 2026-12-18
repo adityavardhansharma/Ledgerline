@@ -4,6 +4,7 @@ import { Button, PeriodPicker, ScenarioSwitcher } from "@ledgerline/ui";
 import { useQuery } from "convex-helpers/react/cache";
 import Link from "next/link";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { forecastCsv, monthlySummaryCsv } from "@/lib/csv";
 import { XeroCheck } from "@/components/app/Reconciliation";
@@ -55,7 +56,7 @@ export default function OverviewPage() {
       }
     >
       {() => {
-        if (!snapshot) return null;
+        if (!snapshot) return <PageSkeleton />;
         return (
           <OverviewView
             snapshot={snapshot}

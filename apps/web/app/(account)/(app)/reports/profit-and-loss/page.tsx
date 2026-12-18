@@ -4,6 +4,7 @@ import { PeriodPicker, ScenarioSwitcher, SegmentedControl } from "@ledgerline/ui
 import { useQuery } from "convex-helpers/react/cache";
 import { useState } from "react";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { DrillDrawer, type DrillTarget } from "@/components/app/DrillDrawer";
 import { XeroCheck } from "@/components/app/Reconciliation";
@@ -49,7 +50,7 @@ export default function ProfitAndLossPage() {
       }
     >
       {() => {
-        if (!snapshot) return null;
+        if (!snapshot) return <PageSkeleton />;
         const merged = pnlWithForecast(snapshot.pnl, forecast);
         const statement = view === "q" ? toQuarters(merged.columns, merged.rows) : merged;
         return (

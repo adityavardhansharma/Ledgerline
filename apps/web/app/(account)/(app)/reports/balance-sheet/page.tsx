@@ -3,6 +3,7 @@
 import { PeriodPicker } from "@ledgerline/ui";
 import { useQuery } from "convex-helpers/react/cache";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { ExportMenu } from "@/components/app/ExportMenu";
 import { XeroCheck } from "@/components/app/Reconciliation";
 import { BalanceSheetView } from "@/components/app/reports/BalanceSheetView";
@@ -28,7 +29,7 @@ export default function BalanceSheetPage() {
       }
     >
       {() => {
-        if (!snapshot) return null;
+        if (!snapshot) return <PageSkeleton />;
         return <BalanceSheetView snapshot={snapshot} check={<XeroCheck report="balance sheet" />} />;
       }}
     </AppPage>
