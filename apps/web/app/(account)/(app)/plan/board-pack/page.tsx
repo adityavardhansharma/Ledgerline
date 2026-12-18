@@ -7,6 +7,7 @@ import { ConvexError } from "convex/values";
 import { m as motion } from "motion/react";
 import { useState } from "react";
 import { AppPage } from "@/components/app/AppPage";
+import { PageSkeleton } from "@/components/app/PageLoading";
 import { pctChange, SummaryLine } from "@/components/app/report/Report";
 import { BoardCommentary, BoardNotes, CommentaryToolbar, DraftingCommentary, errorText, VersionHistory } from "@/components/app/BoardCommentary";
 import type { Section } from "@/convex/commentary";
@@ -78,7 +79,7 @@ export default function BoardPackPage() {
       }
     >
       {(workspace) => {
-        if (!snapshot) return null;
+        if (!snapshot) return <PageSkeleton />;
         const m = snapshot.measures;
         const chart = cashChart(snapshot, forecast);
         const pnlTotals = snapshot.pnl.rows.filter((r) => r.type === "subtotal" || r.type === "total");
